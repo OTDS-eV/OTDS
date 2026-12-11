@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Otds xmlns="http://otds-group.org/otds" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:functx="http://www.functx.com"
+    xsi:schemaLocation="http://otds-group.org/otds ../xsd/otds.xsd" Version="2.1.7" UpdateMode="New">
+    <!-- vereinfachte Products zur Veranschaulichung der Änderungen in 2.1.6 und 2.1.7 -->
+    <Products>
+        <Product Key="AccomOnly" ProductType="AccommodationOnly">
+            <Components>
+                <Accommodation/>
+            </Components>
+        </Product>
+    </Products>
+    <Brands>
+        <Brand Key="TO1">
+            <Booking>
+                <BookingGroup Source="ThisComponent" Area="GlobalArea" Class="Default">
+                    <BookingParameter Field="BrandCode">
+                        <Value>TO1</Value>
+                    </BookingParameter>
+                </BookingGroup>
+            </Booking>
+        </Brand>
+    </Brands>
+    <!--vereinfachte Accommodations zur Veranschaulichung der Änderungen in 2.1.6 und 7 -->
+    <Accommodations UpdateMode="New">
+        <Accommodation Key="BAD020" UpdateMode="New">
+            <SellingAccom Key="S5-BAD020">
+                <Booking>
+                    <BookingGroup Area="ServiceArea" Source="Accommodation">
+                        <BookingParameter Field="RequestCode">
+                            <Value>H</Value>
+                        </BookingParameter>
+                        <BookingParameter Field="ServiceCode">
+                            <Value>BAD020</Value>
+                        </BookingParameter>
+                    </BookingGroup>
+                </Booking>
+                <Board Key="U">
+                    <Booking>
+                        <BookingGroup Area="ServiceArea" Source="Accommodation">
+                            <BookingParameter Name="BoardCode" Field="ServiceFeatureCode" Index="1">
+                                <Value>U</Value>
+                            </BookingParameter>
+                        </BookingGroup>
+                    </Booking>
+                    <Properties Key="1">
+                        <PropertyGroup>
+                            <!-- in 2.1.6 hinzugefügter Verpflegungstyp AllInclusiveUltraLight.-->
+                            <BoardType>AllInclusiveUltraLight</BoardType>
+                        </PropertyGroup>
+                    </Properties>
+                    <Filter Key="1">
+                        <Keys Source="global:Unit">A3</Keys>
+                    </Filter>
+                </Board>
+                <Unit Key="A3">
+                    <Tags>
+                        <Tag Class="Key">A3</Tag>
+                    </Tags>
+                    <Properties Key="1">
+                        <PropertyGroup>
+                            <!-- Neuer PriceType "FixChildPrice" in 2.1.7.-->
+                            <PriceType>FixChildPrice</PriceType>
+                        </PropertyGroup>
+                    </Properties>                 
+                    <SellingUnit Key="A3-2-0-0-K">
+                        <Booking>
+                            <BookingGroup Area="ServiceArea" Source="Accommodation">
+                                <BookingParameter Field="ServiceFeatureCode" PadLength="3">
+                                    <Value>DZ</Value>
+                                </BookingParameter>
+                            </BookingGroup>
+                        </Booking>
+                        <Occupancy Key="Unit">
+                            <Person>
+                                <MinAge>12</MinAge>
+                                <Count>5</Count>
+                            </Person>
+                        </Occupancy>
+                    </SellingUnit>
+                </Unit>
+            </SellingAccom>
+            <CatchmentAirports>BAD</CatchmentAirports>
+        </Accommodation>
+    </Accommodations>
+	<Flights>
+		<OnewayFlights>
+			<OnewayFlight Key="FLightKey">
+				<!-- Neue Property "FlightCarbonEmissions" in V2.1.7 normalerweise im OnewayFlight oder BookingClass-->
+                    <Properties Key="1">
+                        <PropertyGroup>
+                            <FlightCarbonEmissions>142</FlightCarbonEmissions>
+                        </PropertyGroup>
+                    </Properties>
+				<DepartureAirport>DUS</DepartureAirport>
+				<ArrivalAirport>PMI</ArrivalAirport>
+				<BookingClass Key="1"/>
+			</OnewayFlight>
+		</OnewayFlights>
+	</Flights>
+</Otds>
